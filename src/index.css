@@ -1,5 +1,5 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Montserrat", system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   overflow-y: true;
   overflow-x: hidden;
@@ -18,6 +18,11 @@
 
 
 
+
+/* Botões, selects e campos não herdam a fonte por padrão */
+button, input, select, textarea {
+  font-family: inherit;
+}
 
 body {
   margin: 0;
