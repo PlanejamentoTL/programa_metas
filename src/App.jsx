@@ -7,7 +7,7 @@ import Relatorios2026 from "./components/relatorios/relatorios-2026";
 
 function App() {
   return (
-    <Router basename="/programa_metas">
+    <Router basename={import.meta.env.BASE_URL}>
     
       <div className="pt-20">
         <Routes>
