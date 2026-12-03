@@ -9,6 +9,7 @@ import { SEMESTRE_ATUAL } from "../../config/dados";
 import {
   statusDe, vazio, exibir, exibirData, exibirPercentual, linkSeguro, porcentagemExecucao,
 } from "../../utils/formatacao";
+import OdsIcones from "../OdsIcones/OdsIcones";
 import "./ModalMeta.css";
 
 const STATUS_EXIGEM_DOCUMENTO = ["Concluída", "Não Contemplada"];
@@ -94,7 +95,11 @@ function Info({ campo, meta }) {
   return (
     <div className="mm-info">
       <h4>{campo.label}:</h4>
-      <p>{exibir(valorCampo(meta, campo))}</p>
+      {campo.tipo === "ods" ? (
+        <div className="mm-ods"><OdsIcones valor={valorCampo(meta, campo)} tamanho={56} /></div>
+      ) : (
+        <p>{exibir(valorCampo(meta, campo))}</p>
+      )}
     </div>
   );
 }

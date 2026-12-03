@@ -3,6 +3,7 @@ import Papa from "papaparse";
 import { SEMESTRE_ATUAL, SECRETARIAS, URL_FINANCEIRO, PLANOS } from "../../config/dados";
 import GraficoEvolucaoStatus from "../GraficoEvolucao/GraficoEvolucaoStatus";
 import ModalMeta from "../ModalMeta/ModalMeta";
+import OdsIcones from "../OdsIcones/OdsIcones";
 import { carregarMetas } from "../../services/metas";
 import { statusDe, texto, formatarData, formatarDataHora } from "../../utils/formatacao";
 import { Doughnut, Line, Bar } from "react-chartjs-2";
@@ -20,6 +21,10 @@ import {
 
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { IoDocumentSharp } from "react-icons/io5";
+import { FaRegCalendarAlt, FaRegBuilding, FaGlobeAmericas } from "react-icons/fa";
+
+// Ícones antes dos rótulos da listagem de metas
+const estiloIcone = { color: "#1641A2", marginRight: "6px", verticalAlign: "-2px" };
 import { useNavigate } from "react-router-dom";
 import "./Graficos_metas.css";
 
@@ -365,9 +370,15 @@ function TabelaEGrafico() {
                     }
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <div><strong>Nº:</strong> {meta.numero}</div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start"}}>
+                    <div className="descricao">
+                      <strong>{texto(meta, "numero")}</strong> -{" "}
+                      <span style={{ fontSize: "1.15rem" }}>
+                        {(ehPlanoGoverno ? texto(meta, "objetivo") : texto(meta, "meta")) || "—"}
+                      </span>
+                    </div>
                     <div className="status" style={{
+                      flexShrink: 0,
                       background: {
                         "Concluída": "rgba(0, 226, 0, 0.7)",
                         "Em Partes": "rgba(0, 96, 163, 0.7 )",
@@ -382,16 +393,15 @@ function TabelaEGrafico() {
                     </div>
                   </div>
 
-                  <div className="infos_meta">
-                    <div className="descricao">
-                      <strong>Descrição:</strong> {ehPlanoGoverno ? texto(meta, "objetivo") : texto(meta, "meta")}
-                    </div>
-                    <div style={{marginRight: "5px"}}><strong>ODS Vinculados:</strong> {texto(meta, "ods-vinculados") || texto(meta, "ods-vinculado")}</div>
-                    <div><strong>Conclusão:</strong> {formatarData(meta["data-conclusao"])}</div>
+                  <div className="infos_meta" style={{ flexDirection: "column", gap: "8px" }}>
+                    
+                    <div><FaRegCalendarAlt style={estiloIcone} aria-hidden="true" /><strong>Previsão de Conclusão:</strong> {formatarData(meta["data-conclusao"])}</div>
+                    <div><FaRegBuilding style={estiloIcone} aria-hidden="true" /><strong>Secretaria:</strong> {texto(meta, "secretaria-responsavel")}</div>
+                    <div><FaGlobeAmericas style={estiloIcone} aria-hidden="true" /><strong>ODS Vinculados:</strong></div>
+                    <div> <OdsIcones valor={texto(meta, "ods-vinculados") || texto(meta, "ods-vinculado")} /></div>
                   </div>
 
-                  <div style={{marginTop: "20px"}}><strong>Secretaria:</strong> {texto(meta, "secretaria-responsavel")}</div>
-
+                  
                 </div>
                 );
               })}

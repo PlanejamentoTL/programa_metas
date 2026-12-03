@@ -7,7 +7,7 @@ export const FONTE_DADOS = "firestore";
 
 // Semestre exibido nos dados e gráficos (formato AAAA-S, 1 ou 2).
 // Lê o campo `status-<SEMESTRE_ATUAL>` de cada meta.
-export const SEMESTRE_ATUAL = "2026-1";
+export const SEMESTRE_ATUAL = "2026-2";
 
 // Status padronizados e cores (iguais às do sistema de monitoramento).
 export const STATUS = ["Concluída", "Em Partes", "Planejada", "Não Contemplada"];

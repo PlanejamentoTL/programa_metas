@@ -20,7 +20,8 @@ const t = (label, key, extra = {}) => ({ label, key, tipo: "texto", ...extra });
 const d = (label, key) => ({ label, key, tipo: "data" });
 const longo = (label, key) => t(label, key, { largo: true });
 
-const ODS = t("ODS Vinculados", "ods-vinculados", { alt: ["ods-vinculado"] });
+// tipo "ods": mostra as imagens dos ODS (texto original se não reconhecer nenhum).
+const ODS = t("ODS Vinculados", "ods-vinculados", { alt: ["ods-vinculado"], tipo: "ods" });
 
 const DOCUMENTO = { tipo: "documento", label: "Documento Comprobatório", key: "documentos-comprobatorios", largo: true };
 const DETALHES_FINAIS = [

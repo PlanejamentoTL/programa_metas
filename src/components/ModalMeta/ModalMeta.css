@@ -14,7 +14,7 @@
   background: rgba(0, 0, 0, .45);
   display: grid;
   place-items: center;
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Montserrat", system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
 }
 .mm-overlay *, .mm-overlay *::before, .mm-overlay *::after { box-sizing: border-box; }
@@ -81,6 +81,9 @@
 .mm-info { margin: 10px 0; }
 .mm-info h4 { margin: 0 0 4px; font-size: 1em; font-weight: 700; }
 .mm-info p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+/* Ícones dos ODS no bloco azul: texto alternativo (quando não há ícone) fica branco */
+.mm-ods { white-space: pre-line; overflow-wrap: anywhere; }
+.mm-ods .ods-icones { gap: 6px; }
 
 /* ---------- Campos (rótulo + caixa) ---------- */
 .mm-linha { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
