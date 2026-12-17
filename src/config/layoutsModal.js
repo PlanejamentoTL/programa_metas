@@ -7,7 +7,7 @@
 // secoes:    { titulo, campos | porSemestre, destaque?: true | "compacto", semTitulo? }
 //            destaque: true      -> bloco azul com caixas rosadas
 //            destaque: "compacto"-> bloco azul, 13px, texto sem caixas (linhas em `linhas`)
-// campo:     { label, key, alt?, tipo: "texto" | "data" | "documento", largo? }
+// campo:     { label, key, alt?, tipo: "texto" | "data" | "ods", largo? }
 
 const semestres = (de, ate) => {
   const out = [];
@@ -23,9 +23,7 @@ const longo = (label, key) => t(label, key, { largo: true });
 // tipo "ods": mostra as imagens dos ODS (texto original se não reconhecer nenhum).
 const ODS = t("ODS Vinculados", "ods-vinculados", { alt: ["ods-vinculado"], tipo: "ods" });
 
-const DOCUMENTO = { tipo: "documento", label: "Documento Comprobatório", key: "documentos-comprobatorios", largo: true };
 const DETALHES_FINAIS = [
-  DOCUMENTO,
   longo("Justificativa de não conclusão", "justificativa-nao-conclusao"),
   longo("Informações adicionais", "informacoes-adicionais"),
 ];

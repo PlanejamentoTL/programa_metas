@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Papa from "papaparse";
-import { SEMESTRE_ATUAL, SECRETARIAS, URL_FINANCEIRO, PLANOS } from "../../config/dados";
+import { SEMESTRE_ATUAL, SECRETARIAS, URL_FINANCEIRO, PLANOS, CORES_STATUS } from "../../config/dados";
 import GraficoEvolucaoStatus from "../GraficoEvolucao/GraficoEvolucaoStatus";
 import ModalMeta from "../ModalMeta/ModalMeta";
 import OdsIcones from "../OdsIcones/OdsIcones";
@@ -379,15 +379,12 @@ function TabelaEGrafico() {
                     </div>
                     <div className="status" style={{
                       flexShrink: 0,
-                      background: {
-                        "Concluída": "rgba(0, 226, 0, 0.7)",
-                        "Em Partes": "rgba(0, 96, 163, 0.7 )",
-                        "Planejada": "rgba(255, 255, 0, 0.7)",
-                        "Não Contemplada": "rgba(232, 36, 36, 0.7 )"
-                      }[status] || "#ccc",
+                      // mesmas cores dos gráficos (CORES_STATUS em config/dados.js)
+                      background: CORES_STATUS[status] || "#ccc",
                       padding: "8px",
                       borderRadius: "5px",
-                      color: "#000",
+                      // texto branco no azul escuro para manter o contraste
+                      color: status === "Em Partes" ? "#fff" : "#000",
                     }}>
                       <strong>Status:</strong> {status}
                     </div>

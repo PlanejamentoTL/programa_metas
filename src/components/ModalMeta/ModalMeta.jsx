@@ -3,16 +3,13 @@
 // Recebe a meta já carregada; não faz nenhuma chamada ao Firestore.
 // Não exibe o nome do responsável pela atualização (dado pessoal de servidor).
 import { useEffect, useId, useRef } from "react";
-import { FaEye, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
 import { LAYOUTS } from "../../config/layoutsModal";
 import { SEMESTRE_ATUAL } from "../../config/dados";
 import {
-  statusDe, vazio, exibir, exibirData, exibirPercentual, linkSeguro, porcentagemExecucao,
+  statusDe, vazio, exibir, exibirData, exibirPercentual, porcentagemExecucao,
 } from "../../utils/formatacao";
 import OdsIcones from "../OdsIcones/OdsIcones";
 import "./ModalMeta.css";
-
-const STATUS_EXIGEM_DOCUMENTO = ["Concluída", "Não Contemplada"];
 
 // Valor do campo considerando grafias alternativas (`alt`).
 function valorCampo(meta, campo) {
@@ -32,42 +29,11 @@ function CaixaStatus({ meta, campo }) {
   );
 }
 
-function Documento({ meta, campo }) {
-  const url = linkSeguro(valorCampo(meta, campo));
-  const statusAtual = statusDe(meta, `status-${SEMESTRE_ATUAL}`);
-  const pendente = !url && STATUS_EXIGEM_DOCUMENTO.includes(statusAtual);
-  return (
-    <div className="mm-documento">
-      {url ? (
-        <a className="mm-btn-documento" href={url} target="_blank" rel="noopener noreferrer">
-          <FaEye aria-hidden="true" /> Visualizar documentação anexada
-        </a>
-      ) : (
-        <span className="mm-btn-documento" aria-disabled="true">
-          <FaEye aria-hidden="true" /> Visualizar documentação anexada
-        </span>
-      )}
-      {url && (
-        <span className="mm-doc-icone mm-doc-icone--ok" role="img" aria-label="Documento anexado">
-          <FaCheckCircle />
-        </span>
-      )}
-      {pendente && (
-        <span className="mm-doc-icone mm-doc-icone--alerta" role="img" aria-label="Documento não anexado">
-          <FaExclamationTriangle />
-        </span>
-      )}
-    </div>
-  );
-}
-
 // Campo com rótulo em cima e caixa rosada embaixo.
 function Campo({ campo, meta }) {
   const v = valorCampo(meta, campo);
   let conteudo;
-  if (campo.tipo === "documento") {
-    conteudo = <Documento meta={meta} campo={campo} />;
-  } else if (campo.tipo === "data") {
+  if (campo.tipo === "data") {
     conteudo = <span className="mm-valor">{exibirData(v)}</span>;
   } else {
     conteudo = (
@@ -116,8 +82,15 @@ function ItensInfo({ itens, meta }) {
   );
 }
 
+// Campo "investimento-continuidade": "Investimento", "Continuidade" ou vazio.
+// Meta de continuidade: as etapas aparecem opacas.
+function ehContinuidade(valor) {
+  return String(valor ?? "").trim().toLowerCase() === "continuidade";
+}
+
 function Etapas({ meta, mostrarPorcentagem }) {
   const nums = [1, 2, 3, 4, 5];
+  const continuidade = ehContinuidade(meta["investimento-continuidade"]);
   const algumaPreenchida = nums.some((n) =>
     ["descricao", "peso", "previsao", "status"].some((tipo) => !vazio(meta[`${tipo}-etapa${n}`]))
   );
@@ -132,11 +105,15 @@ function Etapas({ meta, mostrarPorcentagem }) {
           </div>
         )}
       </div>
+      <div className="mm-campo mm-continuidade">
+        <span className="mm-rotulo">Investimento / Continuidade:</span>
+        <span className="mm-valor">{exibir(meta["investimento-continuidade"])}</span>
+      </div>
       {!algumaPreenchida ? (
         <p>Etapas não cadastradas.</p>
       ) : (
         nums.map((n) => (
-          <article key={n} className="mm-etapa">
+          <article key={n} className={`mm-etapa${continuidade ? " mm-etapa--continuidade" : ""}`}>
             <h3 className="mm-etapa-titulo">Etapa {n}</h3>
             <div className="mm-etapa-campos">
               <div className="mm-etapa-campo">
