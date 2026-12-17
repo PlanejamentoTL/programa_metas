@@ -9,7 +9,7 @@ import { MdHealthAndSafety, MdOutlineSportsVolleyball } from "react-icons/md";
 import { PiTrafficSign } from "react-icons/pi";
 
 const relatorios1Semestre = [
-  { label: "Gestão e Inovação", icon: IoBusinessOutline, url: "https://drive.google.com/file/d/11oS41TfbMFlFM1jHRTyl3Q9bef-yyKwk/view" },
+  { label: "Gestão de Pessoas", icon: IoBusinessOutline, url: "https://drive.google.com/file/d/11oS41TfbMFlFM1jHRTyl3Q9bef-yyKwk/view" },
   { label: "Agronegócio", icon: LiaHatCowboySideSolid, url: "https://drive.google.com/file/d/1djuNcfBMrHTmxE66NoC2eK4mENFetiPw/view" },
   { label: "Assistência Social", icon: FaHandsHelping, url: "https://drive.google.com/file/d/19qlyl9TXgyKIRAmmQnZRv5R0zEg1hyrr/view" },
   { label: "Cultura", icon: FaTheaterMasks, url: "https://drive.google.com/file/d/113ZcW7pI1ny6TBfJfE1M_KB3OVw7xnr1/view" },
@@ -26,20 +26,20 @@ const relatorios1Semestre = [
 ];
 
 const relatorios2Semestre = [
-  { label: "Gestão e Inovação", icon: IoBusinessOutline, url: "" },
-  { label: "Agronegócio", icon: LiaHatCowboySideSolid, url: "" },
-  { label: "Assistência Social", icon: FaHandsHelping, url: "" },
-  { label: "Cultura", icon: FaTheaterMasks, url: "" },
-  { label: "Desenv. Econômico", icon: IoTrendingUpOutline, url: "" },
-  { label: "Educação", icon: IoSchoolOutline, url: "" },
-  { label: "Finanças", icon: RiMoneyDollarCircleLine, url: "" },
-  { label: "Governo", icon: RiGovernmentLine, url: "" },
-  { label: "Habitação", icon: BsHouses, url: "" },
-  { label: "Infraestrutura", icon: CiDeliveryTruck, url: "" },
-  { label: "Meio Ambiente", icon: FaLeaf, url: "" },
-  { label: "Saúde", icon: MdHealthAndSafety, url: "" },
-  { label: "Sejuvel", icon: MdOutlineSportsVolleyball, url: "" },
-  { label: "Transporte", icon: PiTrafficSign, url: "" },
+  { label: "Gestão de Pessoas", icon: IoBusinessOutline, url: "https://drive.google.com/file/d/1jEu0QHaeXFmmpA1mK9MvpwzrsYORVNRp/view" },
+  { label: "Agronegócio", icon: LiaHatCowboySideSolid, url: "https://drive.google.com/file/d/1E6fZvQXjBe-gvE-HvGvaOmYdYeFxNGKL/view" },
+  { label: "Assistência Social", icon: FaHandsHelping, url: "https://drive.google.com/file/d/1E66ALfrHGc_-rk-uQK9GlAy1fgXClEt4/view" },
+  { label: "Cultura", icon: FaTheaterMasks, url: "https://drive.google.com/file/d/1rvVumBwkWFhifcE2WI6bxOHNDLxRW0Q-/view" },
+  { label: "Desenv. Econômico", icon: IoTrendingUpOutline, url: "https://drive.google.com/file/d/14L6Z5psA2pyGMCFqFrSZpGDFVxYdnkYG/view" },
+  { label: "Educação", icon: IoSchoolOutline, url: "https://drive.google.com/file/d/19xxQiYmZ2_EdsiF2-9jWbU0o4mEy5yx9/view" },
+  { label: "Finanças", icon: RiMoneyDollarCircleLine, url: "https://drive.google.com/file/d/1HwDsZBb6yVeH3HFEx2BWY-V9DZ444mGr/view" },
+  { label: "Governo", icon: RiGovernmentLine, url: "https://drive.google.com/file/d/1GX5-Ar7ZuqReJjSVFbiT2FihAiYEnP8l/view" },
+  { label: "Habitação", icon: BsHouses, url: "https://drive.google.com/file/d/1LXelvYlkzl5BOI2FnTyzGLPT8u0YBmHP/view" },
+  { label: "Infraestrutura", icon: CiDeliveryTruck, url: "https://drive.google.com/file/d/1SdRQ8T4ox8-J3pznPaj4OtIHap6DhRuf/view" },
+  { label: "Meio Ambiente", icon: FaLeaf, url: "https://drive.google.com/file/d/1ugHNwegPhjdHP90ZBCcYe8tOmX3kkDwT/view" },
+  { label: "Saúde", icon: MdHealthAndSafety, url: "https://drive.google.com/file/d/1mrXncWueGL94FUas27q44iuBniZ1i2Jf/view" },
+  { label: "Sejuvel", icon: MdOutlineSportsVolleyball, url: "https://drive.google.com/file/d/1PXclZzs6eQWv8qJGmhQvhjjKrHJO8sS0/view" },
+  { label: "Transporte", icon: PiTrafficSign, url: "https://drive.google.com/file/d/1xyHGuO-3B_KI55SyV2XJ5N2dNN_BeX50/view" },
 ];
 
 function GrupoRelatorios({ itens }) {

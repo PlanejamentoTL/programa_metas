@@ -695,3 +695,4 @@ const [metaAberta, setMetaAberta] = useState(null);
 - [ ] Decidido se o nome do responsável aparece ou não (recomendação: não exibir).
 - [ ] Modal fecha por ✕, `Esc` e clique fora, com foco gerenciado.
 - [ ] Testado em celular (≈ 375 px de largura).
+ 
